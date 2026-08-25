@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="40%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+    <linearGradient id="peakGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="templeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#skyGrad)"/>
+  <!-- Mountain Peaks -->
+  <polygon points="0,420 180,180 340,380 480,140 640,360 800,220 800,600 0,600" fill="url(#peakGrad)" opacity="0.9"/>
+  <polygon points="200,450 400,240 580,430 800,320 800,600 0,600" fill="#1e293b" opacity="0.6"/>
+  <!-- Kedarnath Stone Temple Structure -->
+  <rect x="330" y="360" width="140" height="150" fill="url(#templeGrad)" rx="4"/>
+  <polygon points="400,270 320,365 480,365" fill="#334155"/>
+  <polygon points="400,250 385,272 415,272" fill="#d97706"/>
+  <circle cx="400" cy="245" r="5" fill="#f59e0b"/>
+  <!-- Door & Sanctum -->
+  <rect x="375" y="440" width="50" height="70" fill="#0f172a" rx="25"/>
+  <rect x="385" y="455" width="30" height="55" fill="#ea580c" opacity="0.8"/>
+  <circle cx="400" cy="475" r="6" fill="#fef08a"/>
+  <!-- Text Overlay -->
+  <text x="400" y="560" font-family="serif" font-size="24" font-weight="bold" fill="#f8fafc" text-anchor="middle" letter-spacing="2">SHRI KEDARNATH DHAM (3,583 M)</text>
+</svg>

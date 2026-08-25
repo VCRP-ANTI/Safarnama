@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFARNAMA — Journey That Heals | Smart Char Dham Companion & Yatra Saathi</title>
+  <meta name="description" content="AI-Powered Char Dham Yatra Planner, verified temple timings, aarti conflict detection, mountain safety dashboard, and offline pilgrimage companion for India.">
+  
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#EA580C">
+
+  <!-- Favicon Icon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕉️</text></svg>">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            saffron: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c'
+            },
+            himalaya: {
+              800: '#1b4332',
+              900: '#081c15'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="bg-[#FAF7F2] text-stone-900 min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
+
+  <!-- Network Offline Alert Banner -->
+  <div id="offline-status-banner" class="hidden bg-stone-900 text-amber-300 px-4 py-2 text-xs font-semibold text-center border-b border-amber-400/30 flex items-center justify-center gap-2">
+    <span>⚠️ You are offline. Saved Yatra Itinerary, Emergency Helplines & Offline Pack are available.</span>
+  </div>
+
+  <!-- Sticky Modern Editorial Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo & Name -->
+        <a href="#home" data-nav-target="home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-orange-600 to-amber-500 text-white flex items-center justify-center text-2xl shadow-md shadow-orange-600/20 group-hover:scale-105 transition-transform">
+            🕉️
+          </div>
+          <div>
+            <span class="font-sacred font-bold text-xl sm:text-2xl tracking-wider text-stone-900 block leading-tight">
+              SAFARNAMA
+            </span>
+            <span class="text-[11px] font-medium text-orange-700 tracking-wide block">
+              Journey That Heals
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <button data-nav-target="home" class="px-3.5 py-2 text-sm font-bold text-orange-600 border-b-2 border-orange-600 transition-all">
+            Yatra Khoj
+          </button>
+          <button data-nav-target="planner" class="px-3.5 py-2 text-sm font-medium text-stone-700 hover:text-orange-600 transition-all">
+            Yatra Yojna
+          </button>
+          <button data-nav-target="saathi" class="px-3.5 py-2 text-sm font-medium text-stone-700 hover:text-orange-600 transition-all">
+            Yatra Saathi
+          </button>
+          <button data-nav-target="offline" class="px-3.5 py-2 text-sm font-medium text-stone-700 hover:text-orange-600 transition-all">
+            Offline Pack
+          </button>
+          <button data-nav-target="smriti" class="px-3.5 py-2 text-sm font-medium text-stone-700 hover:text-orange-600 transition-all">
+            Yatra Smriti
+          </button>
+          <button data-nav-target="profile" class="px-3.5 py-2 text-sm font-medium text-stone-700 hover:text-orange-600 transition-all">
+            My Yatra
+          </button>
+        </nav>
+
+        <!-- Right Side: Emergency SOS CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <button 
+            id="nav-emergency-sos-btn" 
+            class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-600 hover:text-white text-xs font-bold transition-all shadow-sm group"
+          >
+            <span class="w-2 h-2 rounded-full bg-rose-600 group-hover:bg-white animate-ping"></span>
+            <span>SOS / Emergency</span>
+          </button>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button id="mobile-menu-toggle-btn" class="md:hidden p-2.5 rounded-xl border border-stone-300 text-stone-700 hover:bg-stone-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden bg-white border-b border-stone-200 px-4 py-4 space-y-2">
+      <button data-nav-target="home" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-orange-600 bg-orange-50">Yatra Khoj (Home)</button>
+      <button data-nav-target="planner" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-50">Yatra Yojna (AI Planner)</button>
+      <button data-nav-target="saathi" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-50">Yatra Saathi (Safety & Helplines)</button>
+      <button data-nav-target="offline" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-50">Offline Pack & Packing</button>
+      <button data-nav-target="smriti" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-50">Yatra Smriti (Journal)</button>
+      <button data-nav-target="profile" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-50">My Yatra (Profile)</button>
+      
+      <div class="pt-2 border-t border-stone-100">
+        <button id="mobile-emergency-sos-btn" class="w-full py-3 rounded-xl bg-rose-600 text-white font-bold text-xs flex items-center justify-center gap-2">
+          <span>🚨 Emergency SOS Assistance</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA Dynamic Container -->
+  <main id="app-main-content" class="flex-1">
+    <!-- Initial Loading State -->
+    <div class="flex items-center justify-center py-32">
+      <div class="text-center space-y-3">
+        <div class="text-5xl animate-bounce">🕉️</div>
+        <div class="font-serif font-bold text-stone-800 text-xl">Loading Safarnama...</div>
+        <p class="text-xs text-stone-500">Preparing your sacred pilgrimage companion</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Emergency SOS Modal -->
+  <div id="emergency-sos-modal" class="hidden fixed inset-0 z-50 overflow-y-auto">
+    <div id="sos-modal-backdrop" class="fixed inset-0 bg-stone-950/80 backdrop-blur-sm transition-opacity"></div>
+    <div class="flex min-h-screen items-center justify-center p-4">
+      <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 space-y-6 text-stone-900 z-10 animate-scale-up">
+        
+        <div class="flex items-start justify-between border-b border-stone-100 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl font-bold">
+              🚨
+            </div>
+            <div>
+              <span class="text-[10px] font-bold text-rose-600 uppercase tracking-widest">Immediate Response</span>
+              <h3 class="text-xl font-serif font-bold text-stone-900">Emergency SOS Assistance</h3>
+            </div>
+          </div>
+          <button id="close-sos-modal-btn" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center text-sm transition-colors">
+            ✕
+          </button>
+        </div>
+
+        <!-- Live GPS Coordinates Box -->
+        <div class="bg-stone-900 text-white rounded-2xl p-4 space-y-2 text-xs">
+          <div class="flex justify-between items-center text-stone-400">
+            <span>Your Current Location (GPS)</span>
+            <span class="text-[10px] bg-stone-800 px-2 py-0.5 rounded text-amber-300">Live Device Sensor</span>
+          </div>
+          <div id="sos-gps-coords" class="font-mono text-sm text-stone-200">Acquiring satellite lock...</div>
+          <p class="text-[10px] text-stone-400">Read these coordinates to 112 / SDRF operator if stranded on mountain trails.</p>
+        </div>
+
+        <!-- 1-Tap Emergency Call Triggers -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="tel:112" class="p-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm flex items-center justify-between shadow-lg shadow-rose-600/25 transition-all">
+            <div>
+              <div class="text-[10px] text-rose-200 font-medium">National Emergency</div>
+              <div class="text-lg font-mono">112</div>
+            </div>
+            <span class="text-xl">📞</span>
+          </a>
+
+          <a href="tel:108" class="p-4 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm flex items-center justify-between transition-all">
+            <div>
+              <div class="text-[10px] text-stone-400 font-medium">Mountain Medical / 108</div>
+              <div class="text-lg font-mono">108</div>
+            </div>
+            <span class="text-xl">🚑</span>
+          </a>
+        </div>
+
+        <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 text-xs text-amber-950 space-y-1">
+          <div class="font-bold flex items-center gap-1">
+            <span>⚠️</span> Acute Mountain Sickness (AMS) Immediate Action:
+          </div>
+          <p class="text-[11px] leading-relaxed">
+            1. Stop ascent immediately. Descend 500-1,000 meters to lower camp (Sonprayag/Janki Chatti).<br>
+            2. Administer oxygen via portable cylinder or visit nearest SDRF medical camp.
+          </p>
+        </div>
+
+        <div class="text-[11px] text-stone-500 text-center">
+          Always verify local emergency numbers with district control rooms before trekking.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Temple Detail Modal -->
+  <div id="temple-detail-modal" class="hidden fixed inset-0 z-50 overflow-y-auto">
+    <div class="fixed inset-0 bg-stone-950/70 backdrop-blur-sm" onclick="document.getElementById('temple-detail-modal').classList.add('hidden')"></div>
+    <div class="flex min-h-screen items-center justify-center p-4">
+      <div id="temple-detail-body" class="relative bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-stone-200 overflow-hidden z-10 animate-scale-up">
+        <!-- Injected via app.openTempleDetails -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification Element -->
+  <div id="app-toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-stone-900 text-white text-xs font-semibold shadow-2xl border border-stone-700 transform translate-y-4 opacity-0 pointer-events-none transition-all duration-300">
+    Notification
+  </div>
+
+  <!-- Professional Editorial Footer -->
+  <footer class="bg-stone-950 text-stone-300 pt-16 pb-12 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+        
+        <!-- Brand Summary -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-orange-600 text-white flex items-center justify-center text-xl">
+              🕉️
+            </div>
+            <div>
+              <span class="font-sacred font-bold text-xl text-white tracking-wider block">SAFARNAMA</span>
+              <span class="text-[11px] text-orange-400 block">Journey That Heals</span>
+            </div>
+          </div>
+          <p class="text-xs text-stone-400 leading-relaxed max-w-sm">
+            SAFARNAMA is a modern Hindu pilgrimage and religious travel-planning companion for India. Built to harmonize sacred faith, precise temple timings, darshan schedules, and high-altitude safety.
+          </p>
+          <div class="text-xs text-stone-500 font-mono">
+            Product of Yatra Saathi Companion Platform • 2026 Season
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="space-y-3 text-xs">
+          <h4 class="font-serif font-bold text-white text-sm uppercase tracking-wider">Modules</h4>
+          <ul class="space-y-2 text-stone-400">
+            <li><a href="#home" data-nav-target="home" class="hover:text-orange-400 transition-colors">Yatra Khoj (Discovery)</a></li>
+            <li><a href="#planner" data-nav-target="planner" class="hover:text-orange-400 transition-colors">Yatra Yojna (AI Planner)</a></li>
+            <li><a href="#saathi" data-nav-target="saathi" class="hover:text-orange-400 transition-colors">Yatra Saathi (Safety)</a></li>
+            <li><a href="#smriti" data-nav-target="smriti" class="hover:text-orange-400 transition-colors">Yatra Smriti Journal</a></li>
+          </ul>
+        </div>
+
+        <!-- Trust & Official Sources -->
+        <div class="space-y-3 text-xs">
+          <h4 class="font-serif font-bold text-white text-sm uppercase tracking-wider">Verified Sources</h4>
+          <ul class="space-y-2 text-stone-400">
+            <li><span class="text-stone-300">BKTC</span> — Shri Badrinath-Kedarnath Committee</li>
+            <li><span class="text-stone-300">USDMA</span> — Uttarakhand Disaster Management</li>
+            <li><span class="text-stone-300">BRO</span> — Border Roads Organisation (NH-58)</li>
+            <li><span class="text-stone-300">UCADA</span> — Uttarakhand Civil Aviation Heli</li>
+            <li><span class="text-stone-300">TTD</span> — Tirumala Tirupati Devasthanams</li>
+          </ul>
+        </div>
+
+        <!-- Safety & Helplines Quick -->
+        <div class="space-y-3 text-xs">
+          <h4 class="font-serif font-bold text-white text-sm uppercase tracking-wider">Emergency SOS</h4>
+          <div class="space-y-1.5 font-mono text-stone-400">
+            <div class="flex justify-between"><span>All-India:</span><span class="text-white font-bold">112</span></div>
+            <div class="flex justify-between"><span>Medical 108:</span><span class="text-white font-bold">108</span></div>
+            <div class="flex justify-between"><span>Disaster:</span><span class="text-white font-bold">1070</span></div>
+            <div class="flex justify-between"><span>Pilgrim Help:</span><span class="text-white font-bold">1364</span></div>
+          </div>
+          <button onclick="window.SafarnamaApp?.openEmergencyModal()" class="w-full mt-2 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition-colors">
+            Open Emergency SOS
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Legal Disclaimer -->
+      <div class="pt-8 border-t border-stone-800 text-[11px] text-stone-500 leading-relaxed space-y-2 text-center sm:text-left">
+        <p>
+          <strong>Spiritual & Travel Disclaimer:</strong> Travel information, temple opening dates, aarti timings, weather conditions and emergency contacts can change due to high-altitude Himalayan conditions and official government notifications. Always verify critical information with official temple authorities and state disaster portals before traveling.
+        </p>
+        <div class="flex flex-wrap justify-between items-center gap-4 text-stone-500 pt-2">
+          <span>&copy; 2026 SAFARNAMA. “Journey That Heals” & “Every step of the yatra, looked after.” All rights reserved.</span>
+          <div class="flex gap-4">
+            <a href="#" class="hover:text-stone-400">Privacy Policy</a>
+            <a href="#" class="hover:text-stone-400">Terms of Pilgrimage</a>
+            <a href="#" class="hover:text-stone-400">Temple Etiquette</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- App Bootstrap -->
+  <script src="./bundle.js"></script>
+
+  <script>
+    // Register PWA Service Worker for Offline Packs
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => {
+          console.log('SW registration note:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
